@@ -1,4 +1,10 @@
-<p align="center"><img src="assets/dayan-mark.svg" width="104" alt="Dayan"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/dayan-mark-on-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/dayan-mark.svg">
+    <img src="assets/dayan-mark.svg" width="104" alt="Dayan">
+  </picture>
+</p>
 
 <h1 align="center">DAYAN AGENT SKILLS</h1>
 
