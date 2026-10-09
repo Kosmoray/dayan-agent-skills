@@ -1,0 +1,33 @@
+{
+  "run_date": "2026-10-09",
+  "source_repository": "https://github.com/Kosmoray/dayan-agent-skills",
+  "source_commit": "d4616506c6481a1241f8aee2d5b9c4ecc21cfaea",
+  "skill": "dayan-orient",
+  "skill_sha256": "e89f4d4ba5b708d51ae19bf4dc6fca78f5bb46526e3b0875526d78da5e3d7c51",
+  "host": "Codex CLI 0.162.0",
+  "os": "macOS 26.6.2",
+  "python": "3.14.6",
+  "model": "not captured; CLI default with user config ignored",
+  "invocation": "explicit repository SKILL.md supplied in prompt; not auto-discovery",
+  "sandbox": "read-only",
+  "host_exit_code": 0,
+  "agent_command_count": 9,
+  "observed_agent_commands": "repository-local file reads only; no installs, tests, mutations, network tools, or subagents",
+  "output_file_sha256": "5ed0b8f7a615df856acef6ff6b78207403433e994bf5df1d78b144b3d71c5131",
+  "prompt_file_sha256": "be574574302c3c93d197776d97bb2f77854bfb03789bdb7348a3d9a26c0f97c7",
+  "warning": "CLI model-list refresh timed out; inference and repository reads completed",
+  "independent_checks": [
+    "PASS: dayan-orient is a complete public Skill bundle",
+    "PASS: isolated new install for codex; marker and all 4 source files match",
+    "PASS: isolated new install for claude-code; marker and all 4 source files match",
+    "PASS: python3 -m unittest discover -s tests -p test_public_skill_bundles.py -v (1 test)"
+  ],
+  "not_proven": [
+    "automatic Skill discovery",
+    "automatic trigger selection",
+    "Claude Code model behavior",
+    "all 56 Skills in live hosts",
+    "uninstall",
+    "quality improvement against an unskilled baseline"
+  ]
+}

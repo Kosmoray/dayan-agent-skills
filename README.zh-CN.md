@@ -53,8 +53,9 @@ python3 skills/dayan-wenzhen/scripts/verify_contract.py \
 
 ## 可复制样例与产物 fixture
 
-仓库现在有 [11 个脱敏可复制样例](examples/runs/README.md)，包括：
+仓库有 [11 个说明性样例和 1 次真实运行记录](examples/runs/README.md)，包括：
 
+- [Orient 真实运行](examples/runs/orient-public-library-recorded.md)：用只读 Codex CLI 查看这个公开仓库，保留生成的地图，并另行核对安装包。
 - [Wenzhen 模糊需求](examples/runs/wenzhen-fuzzy-request.md)：把一句泛泛的 AI 改造需求收成可证伪任务契约。
 - [Deck 提纲成稿](examples/runs/deck-from-outline.md)：把一个实用提纲收成可验证演示请求。
 - [对抗审查裁决](examples/runs/adversarial-review-verdict.md)：把发版描述收成具体的 BLOCK / CONCERNS / CLEAN 审查。
@@ -139,7 +140,7 @@ python3 installers/install.py dayan-deck \
   --home "$HOME"
 ```
 
-Beta 安装器只负责全新安装，遇到已有目录会停止，不会覆盖用户文件。
+安装器默认遇到已有目录就停止。加上 `--update` 后，只有目录中的大衍包标记与当前包、Skill 和目标 Agent 一致，才会替换。详见[安装说明](docs/install.md)。
 
 ## 机器可读状态
 

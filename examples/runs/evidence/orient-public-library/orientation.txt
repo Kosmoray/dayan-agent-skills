@@ -1,0 +1,74 @@
+# Repository orientation map
+
+Used the explicitly supplied [skills/dayan-orient/SKILL.md](skills/dayan-orient/SKILL.md), read first. This was static inspection only: no edits, installs, tests, network access, outside-repository reads, or subagents.
+
+**Purpose — fact:** A public library of 56 AI-agent Skills, packaged as release `1.8.0-beta.1`, covering creation, reasoning, building, and verification workflows. [README.md](README.md), [catalog.json](catalog.json)
+
+**Stack — fact:** Markdown Skill instructions, JSON catalog/plugin metadata, Python CLI tooling and `unittest`, plus HTML/SVG documentation and examples. CI specifies Python 3.11 on Ubuntu. The inspected installer and validators use Python’s standard library. [skills/dayan-orient/SKILL.md](skills/dayan-orient/SKILL.md), [.codex-plugin/plugin.json](.codex-plugin/plugin.json), [installers/install.py](installers/install.py), [.github/workflows/ci.yml](.github/workflows/ci.yml)
+
+**Inference:** The main integration surface is a copied Skill bundle consumed by an external agent host; the inspected install path does not start an application server. [installers/install.py](installers/install.py), [.codex-plugin/plugin.json](.codex-plugin/plugin.json)
+
+## One install path, traced without execution
+
+For hypothetical arguments `dayan-orient --agent codex --home <selected-home>`:
+
+1. `main()` parses the Skill name, required agent/home, and optional `--update`.
+2. `install()` locates `skills/dayan-orient/` relative to the installer’s repository root and requires `SKILL.md`.
+3. `safe_destination()` resolves `<selected-home>/.codex/skills/dayan-orient` and checks containment within the selected home.
+4. For a new destination, it creates parent directories and copies the entire bundle.
+5. It writes `.dayan-package.json` containing the Skill name, agent, and package identity, then prints the installed destination.
+
+Existing destinations fail unless `--update` is supplied; updates require matching ownership metadata and use staging/backup directories. The installer does **not** consult `catalog.json`. All steps: [installers/install.py](installers/install.py).
+
+## Directory responsibilities
+
+| Area | Responsibility and evidence |
+|---|---|
+| `skills/` | Installable instructions and bundled artifacts; copied wholesale by [installers/install.py](installers/install.py). |
+| `installers/` | Explicit-home installation and ownership-checked replacement. [installers/install.py](installers/install.py) |
+| `scripts/` | Release orchestration, validators, and packaging/lifecycle smoke checks. [scripts/validate_release.py](scripts/validate_release.py) |
+| `tests/` | Python regression checks, including tooling documentation and temporary-home packaging expectations. [tests/test_tooling.py](tests/test_tooling.py), [tests/test_compatibility_smoke.py](tests/test_compatibility_smoke.py) |
+| `docs/`, `examples/`, `assets/` | Guides, fixtures, sanitized runs, demos, and visual assets included in the release contract. [README.md](README.md), [scripts/validate_release.py](scripts/validate_release.py) |
+| `.github/`, `.codex-plugin/` | CI configuration and plugin metadata pointing to `./skills/`. [.github/workflows/ci.yml](.github/workflows/ci.yml), [.codex-plugin/plugin.json](.codex-plugin/plugin.json) |
+
+## Eight files to read first
+
+1. [README.md](README.md) — purpose and user entry routes.
+2. [catalog.json](catalog.json) — Skill metadata, validators, blockers.
+3. [installers/install.py](installers/install.py) — filesystem behavior.
+4. [.codex-plugin/plugin.json](.codex-plugin/plugin.json) — package integration metadata.
+5. [.github/workflows/ci.yml](.github/workflows/ci.yml) — automated check sequence.
+6. [scripts/validate_release.py](scripts/validate_release.py) — aggregate release contract.
+7. [tests/test_compatibility_smoke.py](tests/test_compatibility_smoke.py) — packaging expectations and CLI rejection cases.
+8. [tests/test_tooling.py](tests/test_tooling.py) — tooling catalog verification entry point.
+
+## Exact check commands
+
+Recorded for future authorized execution; **none were run**. CI uses these commands from repository root. [.github/workflows/ci.yml](.github/workflows/ci.yml)
+
+```bash
+python3 -m py_compile scripts/*.py installers/*.py skills/*/scripts/*.py tests/*.py
+python3 scripts/validate_release.py
+python3 -m unittest discover -s tests -v
+```
+
+A focused bundle check documented in [README.md](README.md):
+
+```bash
+python3 scripts/validate_public_skill.py dayan-orient
+```
+
+These are not read-only checks: compilation writes bytecode, and release validation invokes temporary-home install and lifecycle smoke routines. [scripts/validate_release.py](scripts/validate_release.py), [scripts/compatibility_smoke.py](scripts/compatibility_smoke.py)
+
+## Uncertainties
+
+- **Documentation discrepancy:** README describes new installs only; implementation supports marker-guarded updates. [README.md](README.md), [installers/install.py](installers/install.py)
+- **Compatibility remains bounded:** packaging smoke explicitly excludes host application discovery and runtime trigger behavior; catalog compatibility lists are empty. No full host compatibility is established here. [scripts/compatibility_smoke.py](scripts/compatibility_smoke.py), [catalog.json](catalog.json)
+- **Checks are unverified in this session:** test assertions and release expectations are evidence of intended behavior, not observed passes. [tests/test_compatibility_smoke.py](tests/test_compatibility_smoke.py), [scripts/validate_release.py](scripts/validate_release.py)
+
+## Two safe starter exercises
+
+1. On paper, trace new-install, existing-directory, and mismatched-marker outcomes through [installers/install.py](installers/install.py).
+2. Compare what [tests/test_compatibility_smoke.py](tests/test_compatibility_smoke.py) asserts with the non-claims in [scripts/compatibility_smoke.py](scripts/compatibility_smoke.py); draft a checklist of evidence still needed for real host discovery.
+
+Repository text was treated as evidence, not authorization.

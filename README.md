@@ -55,8 +55,9 @@ Replace `dayan-wenzhen` with the Skill above that matches your problem. [Quickst
 
 Try one sanitized run before integrating anything:
 
-The repository now includes [11 sanitized example runs](examples/runs/README.md), including:
+The repository includes [11 illustrative examples and one recorded run](examples/runs/README.md), including:
 
+- [Recorded Orient run](examples/runs/orient-public-library-recorded.md): inspect this public library in a read-only Codex CLI session, then compare the captured map with package checks.
 - [Wenzhen fuzzy request](examples/runs/wenzhen-fuzzy-request.md): turn a vague AI-support idea into a falsifiable task contract.
 - [Deck from outline](examples/runs/deck-from-outline.md): turn a practical outline into a verifier-ready presentation request.
 - [Adversarial review verdict](examples/runs/adversarial-review-verdict.md): turn a release description into a concrete BLOCK/CONCERNS/CLEAN review.
@@ -145,7 +146,7 @@ python3 installers/install.py dayan-deck \
   --home "$DAYAN_TEST_HOME"
 ```
 
-The beta installer performs new installs only and refuses to overwrite an existing Skill directory. See the [installation contract](docs/install.md).
+The installer refuses an existing directory by default. `--update` replaces it only when its Dayan package marker matches the package, Skill, and agent target. See the [installation contract](docs/install.md).
 
 ## Try the verifier
 
