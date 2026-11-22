@@ -26,6 +26,8 @@
 
 <p align="center"><a href="https://kosmoray.github.io/dayan-agent-skills/"><img src="assets/hero.svg" alt="按常见 AI Agent 问题选择对应的大衍 Skill"></a></p>
 
+> 🚀 **姊妹旗舰库（企业经营与 B2B 实战版）**：如果你是企业主、业务总监或交付负责人，需要 **66 枚开箱即用的企业经营实战技能**（合同四视角审阅、高分投标写审改闭环、兜错型知识库、13周现金流雷达、中文去AI味精修及十大实体行业卡点——腾讯官方 SkillHub 蓝V认证企业），请直达 **[Kosmoray/dayan-enterprise-ai-skills](https://github.com/Kosmoray/dayan-enterprise-ai-skills)** 或访问 **[成都大衍千机科技官网 dayanqianji.com](https://dayanqianji.com/)**。
+
 ## 你要解决什么问题？点这个。
 
 | 你要做的事 | 点这个 Skill | 你会拿到 |
