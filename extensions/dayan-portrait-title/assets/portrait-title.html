@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  .plate { position: absolute; inset: 0; color: #1b365d; font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+  .face { position: absolute; top: 145px; left: 80px; right: 80px; }
+  .kicker { display: flex; align-items: center; justify-content: space-between; padding-bottom: 19px; border-bottom: 2px solid #1b365d70; font-size: 31px; font-weight: 720; letter-spacing: 4px; }
+  .brand { display: flex; align-items: center; gap: 13px; }
+  .brand::before { content: ""; width: 11px; height: 11px; background: #c92a37; }
+  .credit { color: #1b365d; opacity: .77; font-size: 24px; font-weight: 650; letter-spacing: 2px; }
+  h1 { margin: 26px 0 0; font-family: "Noto Serif SC", "Songti SC", serif; font-size: 176px; font-weight: 700; letter-spacing: -12px; line-height: .94; white-space: nowrap; }
+  h1 span { display: inline-block; }
+  h1 em { color: #c92a37; font-style: normal; }
+  .ledger { height: 3px; margin: 18px 2px 0; background: linear-gradient(90deg,#c92a37 18%,#1b365d53 18%); transform-origin: left; }
+</style>
+<body>
+<div class="plate">
+  <div class="face">
+    <div class="kicker"><span class="brand"></span><span class="credit"></span></div>
+    <h1><span class="lead"></span><span><em class="accent"></em><span class="tail"></span></span></h1>
+    <div class="ledger"></div>
+  </div>
+</div>
+<script type="module">
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+  const bounded = (value, low, high, fallback) =>
+    value != null && value !== '' && Number.isFinite(Number(value)) ? Math.max(low, Math.min(high, Number(value))) : fallback;
+
+  export default function mount({root, props}) {
+    const face = root.querySelector('.face');
+    const heading = root.querySelector('h1');
+    const words = [...heading.children];
+    const ledger = root.querySelector('.ledger');
+    const fields = {
+      kicker: root.querySelector('.brand'), credit: root.querySelector('.credit'),
+      lead: root.querySelector('.lead'), accent: root.querySelector('.accent'), tail: root.querySelector('.tail'),
+    };
+    const defaults = {kicker:'企业 AI', credit:'', lead:'先', accent:'定', tail:'目标'};
+    let exitAt = 3.4;
+
+    function bind(values = {}) {
+      for (const [key, node] of Object.entries(fields)) {
+        node.textContent = typeof values[key] === 'string' ? values[key] : defaults[key];
+      }
+      heading.setAttribute('aria-label', heading.textContent);
+      face.style.top = `${bounded(values.topPx, 85, 360, 145)}px`;
+      heading.style.fontSize = `${bounded(values.titlePx, 92, 186, 176)}px`;
+      exitAt = bounded(values.exitAt, .7, 15, 3.4);
+    }
+
+    bind(props);
+    return {
+      update({props: next}) { bind(next); },
+      render({timeSeconds:t}) {
+        const entrance = ease((t - .06) / .42);
+        const exit = ease((t - exitAt) / .42);
+        face.style.opacity = String(entrance * (1 - exit));
+        face.style.transform = `translateY(${(1 - entrance) * 20 - exit * 8}px)`;
+        ledger.style.transform = `scaleX(${ease((t - .16) / .42)})`;
+        words.forEach((word, index) => {
+          const reveal = ease((t - .12 - index * .085) / .33);
+          word.style.clipPath = `inset(${(1 - reveal) * 100}% 0 0 0)`;
+          word.style.transform = `translateY(${(1 - reveal) * 16}px)`;
+        });
+      },
+      dispose() {},
+    };
+  }
+</script>
+</body>
+</html>

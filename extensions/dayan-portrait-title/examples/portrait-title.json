@@ -1,0 +1,31 @@
+{
+  "asset": {
+    "type": "motion-graphic",
+    "source": "assets/portrait-title.html",
+    "width": 1080,
+    "height": 1920,
+    "duration": 3900000,
+    "properties": [
+      {"key": "kicker", "label": "语境小标题", "type": "text", "defaultValue": "企业 AI"},
+      {"key": "credit", "label": "署名", "type": "text", "defaultValue": ""},
+      {"key": "lead", "label": "前缀", "type": "text", "defaultValue": "先"},
+      {"key": "accent", "label": "重点词", "type": "text", "defaultValue": "定"},
+      {"key": "tail", "label": "后缀", "type": "text", "defaultValue": "目标"},
+      {"key": "topPx", "label": "顶部距离", "type": "number", "defaultValue": 145, "min": 85, "max": 360},
+      {"key": "titlePx", "label": "标题字号", "type": "number", "defaultValue": 176, "min": 92, "max": 186},
+      {"key": "exitAt", "label": "退场起点（秒）", "type": "number", "defaultValue": 3.4, "min": 0.7, "max": 15}
+    ]
+  },
+  "example": {
+    "propertyOverrides": {
+      "kicker": "先做哪一步？",
+      "credit": "样例",
+      "lead": "先",
+      "accent": "拆",
+      "tail": "流程",
+      "titlePx": 168,
+      "topPx": 145,
+      "exitAt": 3.4
+    }
+  }
+}

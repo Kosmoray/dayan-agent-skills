@@ -28,6 +28,9 @@
 
 > 🚀 **Sister Repository (Business & B2B Edition):** Looking for **66 battle-tested Enterprise Business AI Skills** (4-way contract audit, rubric-scored bid proposals, guardrail RAG, 13-week cashflow radar, anti-AI-slop editor, and 10 vertical industries — verified Blue-V Enterprise on Tencent SkillHub)? Check out **[Kosmoray/dayan-enterprise-ai-skills](https://github.com/Kosmoray/dayan-enterprise-ai-skills)** and **[dayanqianji.com](https://dayanqianji.com/)**.
 
+**Try the speaker title extension.** [Portrait Title for ChatCut](extensions/dayan-portrait-title/) includes an editable vertical title, synthetic export frames, and a standalone MIT download.
+
+
 ## Pick your problem. Take the fix.
 
 | You need to... | Click this Skill | You get |
